@@ -34,7 +34,6 @@
 .mod-pedal-ratatouille{{{cns}}} .mod-switch-image { background-repeat:no-repeat; background-position:0 0; }
 .mod-pedal-ratatouille{{{cns}}} .mod-enumerated-group {
     position:absolute;
-    z-index:35;
 }
 .mod-pedal-ratatouille{{{cns}}} .mod-enumerated {
     position:initial;

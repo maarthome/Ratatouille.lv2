@@ -34,7 +34,9 @@
 .mod-pedal-ratatouille{{{cns}}} .mod-switch-image { background-repeat:no-repeat; background-position:0 0; }
 .mod-pedal-ratatouille{{{cns}}} .mod-enumerated-group {
     position:absolute;
+    z-index:45;
 }
+.mod-pedal-ratatouille{{{cns}}} .mod-enumerated-group:hover { z-index:70; }
 .mod-pedal-ratatouille{{{cns}}} .mod-enumerated {
     position:initial;
     font-family:'Questrial',sans-serif;

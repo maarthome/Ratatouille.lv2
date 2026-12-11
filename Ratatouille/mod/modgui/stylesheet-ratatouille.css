@@ -6,23 +6,23 @@
     background-image:url(/resources/pedals/Ratatouille.png{{{ns}}});
     background-position:center center;
     background-repeat:no-repeat;
-    background-size:602px 511px;
-    width:602px;
-    height:511px;
+    background-size:512px 434px;
+    width:512px;
+    height:434px;
     position:absolute;
 }
 .mod-pedal-ratatouille{{{cns}}} .mod-pedal-input,
-.mod-pedal-ratatouille{{{cns}}} .mod-pedal-output { top:235px; }
+.mod-pedal-ratatouille{{{cns}}} .mod-pedal-output { top:197px; }
 .mod-pedal-ratatouille{{{cns}}} .mod-powerswitch {
-    position:absolute; left:556px; top:37px;
-    width:36px; height:18px; cursor:pointer; z-index:40;
+    position:absolute; left:473px; top:31px;
+    width:31px; height:15px; cursor:pointer; z-index:40;
 }
 .mod-pedal-ratatouille{{{cns}}} .mod-powerswitch-image {
     background-image:url(/resources/switches/pill.png{{{ns}}});
-    background-repeat:no-repeat; background-size:72px 18px;
-    background-position:0 0; width:36px; height:18px;
+    background-repeat:no-repeat; background-size:62px 15px;
+    background-position:0 0; width:31px; height:15px;
 }
-.mod-pedal-ratatouille{{{cns}}} .mod-powerswitch-image.on { background-position:-36px 0; }
+.mod-pedal-ratatouille{{{cns}}} .mod-powerswitch-image.on { background-position:-31px 0; }
 .mod-pedal-ratatouille{{{cns}}} .mod-powerswitch-image.off { background-position:0 0; }
 .mod-pedal-ratatouille{{{cns}}} .mod-knob { position:absolute; overflow:hidden; cursor:pointer; z-index:40; }
 .mod-pedal-ratatouille{{{cns}}} .mod-knob-title { display:none; }
@@ -76,61 +76,61 @@
     color:#c8ced4;
     z-index:20;
 }
-.mod-pedal-ratatouille{{{cns}}} .knob0 { left:38px; top:116px; width:80px; height:80px; }
-.mod-pedal-ratatouille{{{cns}}} .knob0 .mod-knob-image { width:80px; height:80px; background-size:auto 80px; }
-.mod-pedal-ratatouille{{{cns}}} .knob1 { left:150px; top:116px; width:80px; height:80px; }
-.mod-pedal-ratatouille{{{cns}}} .knob1 .mod-knob-image { width:80px; height:80px; background-size:auto 80px; }
-.mod-pedal-ratatouille{{{cns}}} .knob2 { left:261px; top:116px; width:80px; height:80px; }
-.mod-pedal-ratatouille{{{cns}}} .knob2 .mod-knob-image { width:80px; height:80px; background-size:auto 80px; }
-.mod-pedal-ratatouille{{{cns}}} .knob3 { left:373px; top:116px; width:80px; height:80px; }
-.mod-pedal-ratatouille{{{cns}}} .knob3 .mod-knob-image { width:80px; height:80px; background-size:auto 80px; }
-.mod-pedal-ratatouille{{{cns}}} .knob4 { left:498px; top:237px; width:88px; height:88px; }
-.mod-pedal-ratatouille{{{cns}}} .knob4 .mod-knob-image { width:88px; height:88px; background-size:auto 88px; }
-.mod-pedal-ratatouille{{{cns}}} .knob5 { left:34px; top:389px; width:68px; height:68px; }
-.mod-pedal-ratatouille{{{cns}}} .knob5 .mod-knob-image { width:68px; height:68px; background-size:auto 68px; }
-.mod-pedal-ratatouille{{{cns}}} .sw0 { left:176px; top:37px; width:36px; height:18px; }
-.mod-pedal-ratatouille{{{cns}}} .sw0 .mod-switch-image { width:36px; height:18px; background-image:url(/resources/switches/pill.png{{{ns}}}); background-size:72px 18px; }
-.mod-pedal-ratatouille{{{cns}}} .sw0 .mod-switch-image.on { background-position:-36px 0; }
+.mod-pedal-ratatouille{{{cns}}} .knob0 { left:32px; top:99px; width:68px; height:68px; }
+.mod-pedal-ratatouille{{{cns}}} .knob0 .mod-knob-image { width:68px; height:68px; background-size:auto 68px; }
+.mod-pedal-ratatouille{{{cns}}} .knob1 { left:128px; top:99px; width:68px; height:68px; }
+.mod-pedal-ratatouille{{{cns}}} .knob1 .mod-knob-image { width:68px; height:68px; background-size:auto 68px; }
+.mod-pedal-ratatouille{{{cns}}} .knob2 { left:222px; top:99px; width:68px; height:68px; }
+.mod-pedal-ratatouille{{{cns}}} .knob2 .mod-knob-image { width:68px; height:68px; background-size:auto 68px; }
+.mod-pedal-ratatouille{{{cns}}} .knob3 { left:317px; top:99px; width:68px; height:68px; }
+.mod-pedal-ratatouille{{{cns}}} .knob3 .mod-knob-image { width:68px; height:68px; background-size:auto 68px; }
+.mod-pedal-ratatouille{{{cns}}} .knob4 { left:423px; top:201px; width:75px; height:75px; }
+.mod-pedal-ratatouille{{{cns}}} .knob4 .mod-knob-image { width:75px; height:75px; background-size:auto 75px; }
+.mod-pedal-ratatouille{{{cns}}} .knob5 { left:29px; top:331px; width:58px; height:58px; }
+.mod-pedal-ratatouille{{{cns}}} .knob5 .mod-knob-image { width:58px; height:58px; background-size:auto 58px; }
+.mod-pedal-ratatouille{{{cns}}} .sw0 { left:150px; top:31px; width:31px; height:15px; }
+.mod-pedal-ratatouille{{{cns}}} .sw0 .mod-switch-image { width:31px; height:15px; background-image:url(/resources/switches/pill.png{{{ns}}}); background-size:62px 15px; }
+.mod-pedal-ratatouille{{{cns}}} .sw0 .mod-switch-image.on { background-position:-31px 0; }
 .mod-pedal-ratatouille{{{cns}}} .sw0 .mod-switch-image.off { background-position:0 0; }
-.mod-pedal-ratatouille{{{cns}}} .sw1 { left:268px; top:37px; width:36px; height:18px; }
-.mod-pedal-ratatouille{{{cns}}} .sw1 .mod-switch-image { width:36px; height:18px; background-image:url(/resources/switches/pill.png{{{ns}}}); background-size:72px 18px; }
-.mod-pedal-ratatouille{{{cns}}} .sw1 .mod-switch-image.on { background-position:-36px 0; }
+.mod-pedal-ratatouille{{{cns}}} .sw1 { left:228px; top:31px; width:31px; height:15px; }
+.mod-pedal-ratatouille{{{cns}}} .sw1 .mod-switch-image { width:31px; height:15px; background-image:url(/resources/switches/pill.png{{{ns}}}); background-size:62px 15px; }
+.mod-pedal-ratatouille{{{cns}}} .sw1 .mod-switch-image.on { background-position:-31px 0; }
 .mod-pedal-ratatouille{{{cns}}} .sw1 .mod-switch-image.off { background-position:0 0; }
-.mod-pedal-ratatouille{{{cns}}} .sw2 { left:57px; top:242px; width:40px; height:22px; }
-.mod-pedal-ratatouille{{{cns}}} .sw2 .mod-switch-image { width:40px; height:22px; background-image:url(/resources/switches/norm.png{{{ns}}}); background-size:80px 22px; }
-.mod-pedal-ratatouille{{{cns}}} .sw2 .mod-switch-image.on { background-position:-40px 0; }
+.mod-pedal-ratatouille{{{cns}}} .sw2 { left:48px; top:206px; width:34px; height:19px; }
+.mod-pedal-ratatouille{{{cns}}} .sw2 .mod-switch-image { width:34px; height:19px; background-image:url(/resources/switches/norm.png{{{ns}}}); background-size:68px 19px; }
+.mod-pedal-ratatouille{{{cns}}} .sw2 .mod-switch-image.on { background-position:-34px 0; }
 .mod-pedal-ratatouille{{{cns}}} .sw2 .mod-switch-image.off { background-position:0 0; }
-.mod-pedal-ratatouille{{{cns}}} .sw3 { left:446px; top:242px; width:22px; height:22px; }
-.mod-pedal-ratatouille{{{cns}}} .sw3 .mod-switch-image { width:22px; height:22px; background-image:url(/resources/switches/xbtn.png{{{ns}}}); background-size:44px 22px; }
-.mod-pedal-ratatouille{{{cns}}} .sw3 .mod-switch-image.on { background-position:-22px 0; }
+.mod-pedal-ratatouille{{{cns}}} .sw3 { left:379px; top:206px; width:19px; height:19px; }
+.mod-pedal-ratatouille{{{cns}}} .sw3 .mod-switch-image { width:19px; height:19px; background-image:url(/resources/switches/xbtn.png{{{ns}}}); background-size:38px 19px; }
+.mod-pedal-ratatouille{{{cns}}} .sw3 .mod-switch-image.on { background-position:-19px 0; }
 .mod-pedal-ratatouille{{{cns}}} .sw3 .mod-switch-image.off { background-position:0 0; }
-.mod-pedal-ratatouille{{{cns}}} .sw4 { left:57px; top:287px; width:40px; height:22px; }
-.mod-pedal-ratatouille{{{cns}}} .sw4 .mod-switch-image { width:40px; height:22px; background-image:url(/resources/switches/norm.png{{{ns}}}); background-size:80px 22px; }
-.mod-pedal-ratatouille{{{cns}}} .sw4 .mod-switch-image.on { background-position:-40px 0; }
+.mod-pedal-ratatouille{{{cns}}} .sw4 { left:48px; top:244px; width:34px; height:19px; }
+.mod-pedal-ratatouille{{{cns}}} .sw4 .mod-switch-image { width:34px; height:19px; background-image:url(/resources/switches/norm.png{{{ns}}}); background-size:68px 19px; }
+.mod-pedal-ratatouille{{{cns}}} .sw4 .mod-switch-image.on { background-position:-34px 0; }
 .mod-pedal-ratatouille{{{cns}}} .sw4 .mod-switch-image.off { background-position:0 0; }
-.mod-pedal-ratatouille{{{cns}}} .sw5 { left:446px; top:287px; width:22px; height:22px; }
-.mod-pedal-ratatouille{{{cns}}} .sw5 .mod-switch-image { width:22px; height:22px; background-image:url(/resources/switches/xbtn.png{{{ns}}}); background-size:44px 22px; }
-.mod-pedal-ratatouille{{{cns}}} .sw5 .mod-switch-image.on { background-position:-22px 0; }
+.mod-pedal-ratatouille{{{cns}}} .sw5 { left:379px; top:244px; width:19px; height:19px; }
+.mod-pedal-ratatouille{{{cns}}} .sw5 .mod-switch-image { width:19px; height:19px; background-image:url(/resources/switches/xbtn.png{{{ns}}}); background-size:38px 19px; }
+.mod-pedal-ratatouille{{{cns}}} .sw5 .mod-switch-image.on { background-position:-19px 0; }
 .mod-pedal-ratatouille{{{cns}}} .sw5 .mod-switch-image.off { background-position:0 0; }
-.mod-pedal-ratatouille{{{cns}}} .sw6 { left:160px; top:399px; width:40px; height:22px; }
-.mod-pedal-ratatouille{{{cns}}} .sw6 .mod-switch-image { width:40px; height:22px; background-image:url(/resources/switches/norm.png{{{ns}}}); background-size:80px 22px; }
-.mod-pedal-ratatouille{{{cns}}} .sw6 .mod-switch-image.on { background-position:-40px 0; }
+.mod-pedal-ratatouille{{{cns}}} .sw6 { left:136px; top:339px; width:34px; height:19px; }
+.mod-pedal-ratatouille{{{cns}}} .sw6 .mod-switch-image { width:34px; height:19px; background-image:url(/resources/switches/norm.png{{{ns}}}); background-size:68px 19px; }
+.mod-pedal-ratatouille{{{cns}}} .sw6 .mod-switch-image.on { background-position:-34px 0; }
 .mod-pedal-ratatouille{{{cns}}} .sw6 .mod-switch-image.off { background-position:0 0; }
-.mod-pedal-ratatouille{{{cns}}} .sw7 { left:446px; top:399px; width:22px; height:22px; }
-.mod-pedal-ratatouille{{{cns}}} .sw7 .mod-switch-image { width:22px; height:22px; background-image:url(/resources/switches/xbtn.png{{{ns}}}); background-size:44px 22px; }
-.mod-pedal-ratatouille{{{cns}}} .sw7 .mod-switch-image.on { background-position:-22px 0; }
+.mod-pedal-ratatouille{{{cns}}} .sw7 { left:379px; top:339px; width:19px; height:19px; }
+.mod-pedal-ratatouille{{{cns}}} .sw7 .mod-switch-image { width:19px; height:19px; background-image:url(/resources/switches/xbtn.png{{{ns}}}); background-size:38px 19px; }
+.mod-pedal-ratatouille{{{cns}}} .sw7 .mod-switch-image.on { background-position:-19px 0; }
 .mod-pedal-ratatouille{{{cns}}} .sw7 .mod-switch-image.off { background-position:0 0; }
-.mod-pedal-ratatouille{{{cns}}} .sw8 { left:160px; top:444px; width:40px; height:22px; }
-.mod-pedal-ratatouille{{{cns}}} .sw8 .mod-switch-image { width:40px; height:22px; background-image:url(/resources/switches/norm.png{{{ns}}}); background-size:80px 22px; }
-.mod-pedal-ratatouille{{{cns}}} .sw8 .mod-switch-image.on { background-position:-40px 0; }
+.mod-pedal-ratatouille{{{cns}}} .sw8 { left:136px; top:377px; width:34px; height:19px; }
+.mod-pedal-ratatouille{{{cns}}} .sw8 .mod-switch-image { width:34px; height:19px; background-image:url(/resources/switches/norm.png{{{ns}}}); background-size:68px 19px; }
+.mod-pedal-ratatouille{{{cns}}} .sw8 .mod-switch-image.on { background-position:-34px 0; }
 .mod-pedal-ratatouille{{{cns}}} .sw8 .mod-switch-image.off { background-position:0 0; }
-.mod-pedal-ratatouille{{{cns}}} .sw9 { left:446px; top:444px; width:22px; height:22px; }
-.mod-pedal-ratatouille{{{cns}}} .sw9 .mod-switch-image { width:22px; height:22px; background-image:url(/resources/switches/xbtn.png{{{ns}}}); background-size:44px 22px; }
-.mod-pedal-ratatouille{{{cns}}} .sw9 .mod-switch-image.on { background-position:-22px 0; }
+.mod-pedal-ratatouille{{{cns}}} .sw9 { left:379px; top:377px; width:19px; height:19px; }
+.mod-pedal-ratatouille{{{cns}}} .sw9 .mod-switch-image { width:19px; height:19px; background-image:url(/resources/switches/xbtn.png{{{ns}}}); background-size:38px 19px; }
+.mod-pedal-ratatouille{{{cns}}} .sw9 .mod-switch-image.on { background-position:-19px 0; }
 .mod-pedal-ratatouille{{{cns}}} .sw9 .mod-switch-image.off { background-position:0 0; }
-.mod-pedal-ratatouille{{{cns}}} .file0 { left:105px; top:240px; width:330px; }
-.mod-pedal-ratatouille{{{cns}}} .file1 { left:105px; top:285px; width:330px; }
-.mod-pedal-ratatouille{{{cns}}} .file2 { left:205px; top:397px; width:230px; }
-.mod-pedal-ratatouille{{{cns}}} .file3 { left:205px; top:442px; width:230px; }
-.mod-pedal-ratatouille{{{cns}}} .readout0 { left:420px; top:40px; }
-.mod-pedal-ratatouille{{{cns}}} .readout1 { left:512px; top:40px; }
+.mod-pedal-ratatouille{{{cns}}} .file0 { left:89px; top:204px; width:280px; }
+.mod-pedal-ratatouille{{{cns}}} .file1 { left:89px; top:242px; width:280px; }
+.mod-pedal-ratatouille{{{cns}}} .file2 { left:174px; top:337px; width:196px; }
+.mod-pedal-ratatouille{{{cns}}} .file3 { left:174px; top:376px; width:196px; }
+.mod-pedal-ratatouille{{{cns}}} .readout0 { left:357px; top:34px; }
+.mod-pedal-ratatouille{{{cns}}} .readout1 { left:435px; top:34px; }

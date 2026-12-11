@@ -1,158 +1,152 @@
 <div class="mod-pedal mod-pedal-ratatouille{{{cns}}} ">
     <div mod-role="drag-handle" class="mod-drag-handle"></div>
-        {{#controls.14}}
-        <div class="mod-bufferswitch" title="{{name}}">
-            <div class="mod-bufferswitch-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}" mod-widget="switch"></div>
-            <span class="mod-switch-title">{{name}}</span>
-        </div>
-        {{/controls.14}}
-        {{#controls.15}}
-        <div class="mod-phaseswitch" title="{{name}}">
-            <div class="mod-phaseswitch-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}" mod-widget="switch"></div>
-            <span class="mod-switch-title">{{name}}</span>
-        </div>
-        {{/controls.15}}
-        <div class="buffertext" rata-role="latency"></div>
     <div class="mod-powerswitch" mod-role="bypass">
         <div class="mod-powerswitch-image" mod-role="bypass-light"></div>
     </div>
-
-    <div class="mod-control-group mod-{{knob}} top clearfix">
-        {{#controls.0}}
-        <div class="mod-knob" title="{{name}}">
-            <div class="mod-knob-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}"></div>
-            <span class="mod-knob-title">{{name}}</span>
-        </div>
-        {{/controls.0}}
-        {{#controls.1}}
-        <div class="mod-knob" title="{{name}}">
-            <div class="mod-knob-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}"></div>
-            <span class="mod-knob-title">{{name}}</span>
-        </div>
-        {{/controls.1}}
-        {{#controls.2}}
-        <div class="mod-knob" title="{{name}}">
-            <div class="mod-knob-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}"></div>
-            <span class="mod-knob-title">{{name}}</span>
-        </div>
-        {{/controls.2}}
-        {{#controls.3}}
-        <div class="mod-knob" title="{{name}}">
-            <div class="mod-knob-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}"></div>
-            <span class="mod-knob-title">{{name}}</span>
-        </div>
-        {{/controls.3}}
-        {{#controls.4}}
-        <div class="mod-knob" title="{{name}}">
-            <div class="mod-knob-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}"></div>
-            <span class="mod-knob-title">{{name}}</span>
-        </div>
-        {{/controls.4}}
-        {{#controls.5}}
-        <div class="mod-knob" title="{{name}}">
-            <div class="mod-knob-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}"></div>
-            <span class="mod-knob-title">{{name}}</span>
-        </div>
-        {{/controls.5}}
+    <div class="mod-readout readout0" ratatouille-role="latency"></div>
+    <div class="mod-readout readout1" ratatouille-role="xruns"></div>
+    {{#controls.0}}
+    <div class="mod-knob knob0" title="{{name}}">
+        <div class="mod-knob-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}"></div>
+        <span class="mod-knob-title">{{name}}</span>
     </div>
-    <div class="mod-control-group mod-enumerated-group bottom clearfix">
-        {{#controls.8}}
-        <div class="mod-switch" title="{{name}}">
-            <div class="mod-switch-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}" mod-widget="switch"></div>
-        </div>
-        {{/controls.8}}
-        {{#controls.10}}
-        <div class="mod-switch2" title="{{name}}">
-            <div class="mod-button-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}" mod-widget="switch"></div>
-        </div>
-        {{/controls.10}}
-        {{#effect.parameters.0}}
-        {{#path}}
-        <div class="mod-enumerated" mod-role="input-parameter" mod-parameter-uri="{{uri}}" mod-widget="custom-select-path">
-            <div mod-role="input-parameter-value" rata-role="SlotA" mod-parameter-uri="{{uri}}" class="mod-enumerated-selected">
-                -- choose a NAM/AIDA-X model --
-            </div>
-            <div class="mod-enumerated-list">
-                {{#files}}
-                <div mod-role="enumeration-option" mod-parameter-value="{{fullname}}">{{basename}}</div>
-                {{/files}}
-            </div>
-        </div>
-        {{/path}}
-        {{/effect.parameters.0}}
-        {{#controls.9}}
-        <div class="mod-switch" title="{{name}}">
-            <div class="mod-switch-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}" mod-widget="switch"></div>
-        </div>
-        {{/controls.9}}
-        {{#controls.11}}
-        <div class="mod-switch2" title="{{name}}">
-            <div class="mod-button-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}" mod-widget="switch"></div>
-        </div>
-        {{/controls.11}}
-        {{#effect.parameters.1}}
-        {{#path}}
-        <div class="mod-enumerated" mod-role="input-parameter" mod-parameter-uri="{{uri}}" mod-widget="custom-select-path">
-            <div mod-role="input-parameter-value" rata-role="SlotB" mod-parameter-uri="{{uri}}" class="mod-enumerated-selected">
-                -- choose a NAM/AIDA-X model --
-            </div>
-            <div class="mod-enumerated-list">
-                {{#files}}
-                <div mod-role="enumeration-option" mod-parameter-value="{{fullname}}">{{basename}}</div>
-                {{/files}}
-            </div>
-        </div>
-        {{/path}}
-        {{/effect.parameters.1}}
-        {{#controls.6}}
-        <div class="mod-switch" title="{{name}}">
-            <div class="mod-switch-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}" mod-widget="switch"></div>
-        </div>
-        {{/controls.6}}
-        {{#controls.12}}
-        <div class="mod-switch2" title="{{name}}">
-            <div class="mod-button-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}" mod-widget="switch"></div>
-        </div>
-        {{/controls.12}}
-        {{#effect.parameters.2}}
-        {{#path}}
-        <div class="mod-enumerated" mod-role="input-parameter" mod-parameter-uri="{{uri}}" mod-widget="custom-select-path">
-            <div mod-role="input-parameter-value" rata-role="IrA" mod-parameter-uri="{{uri}}" class="mod-enumerated-selected">
-                -- choose an IR file --
-            </div>
-            <div class="mod-enumerated-list">
-                {{#files}}
-                <div mod-role="enumeration-option" mod-parameter-value="{{fullname}}">{{basename}}</div>
-                {{/files}}
-            </div>
-        </div>
-        {{/path}}
-        {{/effect.parameters.2}}
-        {{#controls.7}}
-        <div class="mod-switch" title="{{name}}">
-            <div class="mod-switch-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}" mod-widget="switch"></div>
-        </div>
-        {{/controls.7}}
-        {{#controls.13}}
-        <div class="mod-switch2" title="{{name}}">
-            <div class="mod-button-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}" mod-widget="switch"></div>
-        </div>
-        {{/controls.13}}
-        {{#effect.parameters.3}}
-        {{#path}}
-        <div class="mod-enumerated" mod-role="input-parameter" mod-parameter-uri="{{uri}}" mod-widget="custom-select-path">
-            <div mod-role="input-parameter-value" rata-role="IrB" mod-parameter-uri="{{uri}}" class="mod-enumerated-selected">
-                -- choose an IR file --
-            </div>
-            <div class="mod-enumerated-list">
-                {{#files}}
-                <div mod-role="enumeration-option" mod-parameter-value="{{fullname}}">{{basename}}</div>
-                {{/files}}
-            </div>
-        </div>
-        {{/path}}
-        {{/effect.parameters.3}}
+    {{/controls.0}}
+    {{#controls.1}}
+    <div class="mod-knob knob1" title="{{name}}">
+        <div class="mod-knob-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}"></div>
+        <span class="mod-knob-title">{{name}}</span>
     </div>
+    {{/controls.1}}
+    {{#controls.2}}
+    <div class="mod-knob knob2" title="{{name}}">
+        <div class="mod-knob-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}"></div>
+        <span class="mod-knob-title">{{name}}</span>
+    </div>
+    {{/controls.2}}
+    {{#controls.3}}
+    <div class="mod-knob knob3" title="{{name}}">
+        <div class="mod-knob-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}"></div>
+        <span class="mod-knob-title">{{name}}</span>
+    </div>
+    {{/controls.3}}
+    {{#controls.5}}
+    <div class="mod-knob knob4" title="{{name}}">
+        <div class="mod-knob-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}"></div>
+        <span class="mod-knob-title">{{name}}</span>
+    </div>
+    {{/controls.5}}
+    {{#controls.4}}
+    <div class="mod-knob knob5" title="{{name}}">
+        <div class="mod-knob-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}"></div>
+        <span class="mod-knob-title">{{name}}</span>
+    </div>
+    {{/controls.4}}
+    {{#controls.14}}
+    <div class="mod-switch sw0" title="{{name}}">
+        <div class="mod-switch-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}" mod-widget="switch"></div>
+    </div>
+    {{/controls.14}}
+    {{#controls.15}}
+    <div class="mod-switch sw1" title="{{name}}">
+        <div class="mod-switch-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}" mod-widget="switch"></div>
+    </div>
+    {{/controls.15}}
+    {{#controls.8}}
+    <div class="mod-switch sw2" title="{{name}}">
+        <div class="mod-switch-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}" mod-widget="switch"></div>
+    </div>
+    {{/controls.8}}
+    {{#controls.10}}
+    <div class="mod-switch sw3" title="{{name}}">
+        <div class="mod-switch-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}" mod-widget="switch"></div>
+    </div>
+    {{/controls.10}}
+    {{#controls.9}}
+    <div class="mod-switch sw4" title="{{name}}">
+        <div class="mod-switch-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}" mod-widget="switch"></div>
+    </div>
+    {{/controls.9}}
+    {{#controls.11}}
+    <div class="mod-switch sw5" title="{{name}}">
+        <div class="mod-switch-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}" mod-widget="switch"></div>
+    </div>
+    {{/controls.11}}
+    {{#controls.6}}
+    <div class="mod-switch sw6" title="{{name}}">
+        <div class="mod-switch-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}" mod-widget="switch"></div>
+    </div>
+    {{/controls.6}}
+    {{#controls.12}}
+    <div class="mod-switch sw7" title="{{name}}">
+        <div class="mod-switch-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}" mod-widget="switch"></div>
+    </div>
+    {{/controls.12}}
+    {{#controls.7}}
+    <div class="mod-switch sw8" title="{{name}}">
+        <div class="mod-switch-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}" mod-widget="switch"></div>
+    </div>
+    {{/controls.7}}
+    {{#controls.13}}
+    <div class="mod-switch sw9" title="{{name}}">
+        <div class="mod-switch-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}" mod-widget="switch"></div>
+    </div>
+    {{/controls.13}}
+    {{#effect.parameters.0}}
+    {{#path}}
+    <div class="mod-filerow file0" mod-role="input-parameter" mod-parameter-uri="{{uri}}" mod-widget="custom-select-path">
+        <div mod-role="input-parameter-value" ratatouille-role="SlotA" mod-parameter-uri="{{uri}}" class="mod-enumerated-selected">
+            -- choose a NAM/AIDA-X model --
+        </div>
+        <div class="mod-enumerated-list">
+            {{#files}}
+            <div mod-role="enumeration-option" mod-parameter-value="{{fullname}}">{{basename}}</div>
+            {{/files}}
+        </div>
+    </div>
+    {{/path}}
+    {{/effect.parameters.0}}
+    {{#effect.parameters.1}}
+    {{#path}}
+    <div class="mod-filerow file1" mod-role="input-parameter" mod-parameter-uri="{{uri}}" mod-widget="custom-select-path">
+        <div mod-role="input-parameter-value" ratatouille-role="SlotB" mod-parameter-uri="{{uri}}" class="mod-enumerated-selected">
+            -- choose a NAM/AIDA-X model --
+        </div>
+        <div class="mod-enumerated-list">
+            {{#files}}
+            <div mod-role="enumeration-option" mod-parameter-value="{{fullname}}">{{basename}}</div>
+            {{/files}}
+        </div>
+    </div>
+    {{/path}}
+    {{/effect.parameters.1}}
+    {{#effect.parameters.2}}
+    {{#path}}
+    <div class="mod-filerow file2" mod-role="input-parameter" mod-parameter-uri="{{uri}}" mod-widget="custom-select-path">
+        <div mod-role="input-parameter-value" ratatouille-role="IrA" mod-parameter-uri="{{uri}}" class="mod-enumerated-selected">
+            -- choose an IR file --
+        </div>
+        <div class="mod-enumerated-list">
+            {{#files}}
+            <div mod-role="enumeration-option" mod-parameter-value="{{fullname}}">{{basename}}</div>
+            {{/files}}
+        </div>
+    </div>
+    {{/path}}
+    {{/effect.parameters.2}}
+    {{#effect.parameters.3}}
+    {{#path}}
+    <div class="mod-filerow file3" mod-role="input-parameter" mod-parameter-uri="{{uri}}" mod-widget="custom-select-path">
+        <div mod-role="input-parameter-value" ratatouille-role="IrB" mod-parameter-uri="{{uri}}" class="mod-enumerated-selected">
+            -- choose an IR file --
+        </div>
+        <div class="mod-enumerated-list">
+            {{#files}}
+            <div mod-role="enumeration-option" mod-parameter-value="{{fullname}}">{{basename}}</div>
+            {{/files}}
+        </div>
+    </div>
+    {{/path}}
+    {{/effect.parameters.3}}
     <div class="mod-pedal-input">
         {{#effect.ports.audio.input}}
         <div class="mod-input mod-input-disconnected" title="{{name}}" mod-role="input-audio-port" mod-port-symbol="{{symbol}}">

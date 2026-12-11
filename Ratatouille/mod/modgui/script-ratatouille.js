@@ -1,67 +1,29 @@
 
 function (event, funcs)
 {
-    function check_neural_model(icon, value)
+    function set_path (icon, role, value, empty)
     {
+        var target = icon.find ('[ratatouille-role=' + role + ']');
         if (value == 'None')
-            icon.find ('[rata-role=SlotA]').text ('-- choose a NAM/AIDA-X model --');
+            target.text (empty);
         else
-        {
-            var string = value.split('\\').pop().split('/').pop();
-            icon.find ('[rata-role=SlotA]').text (string.substring(0, 48));
-        }
-    }
-    function check_neural_model1(icon, value)
-    {
-        if (value == 'None')
-            icon.find ('[rata-role=SlotB]').text ('-- choose a NAM/AIDA-X model --');
-        else
-        {
-            var string = value.split('\\').pop().split('/').pop();
-            icon.find ('[rata-role=SlotB]').text (string.substring(0, 48));
-        }
-    }
-    function check_irfile(icon, value)
-    {
-        if (value == 'None')
-            icon.find ('[rata-role=IrA]').text ('-- choose an IR file --');
-        else
-        {
-            var string = value.split('\\').pop().split('/').pop();
-            icon.find ('[rata-role=IrA]').text (string.substring(0, 48));
-        }
-    }
-    function check_irfile1(icon, value)
-    {
-        if (value == 'None')
-            icon.find ('[rata-role=IrB]').text ('-- choose an IR file --');
-        else
-        {
-            var string = value.split('\\').pop().split('/').pop();
-            icon.find ('[rata-role=IrB]').text (string.substring(0, 48));
-        }
-    }
-    function set_latency(icon, value)
-    {
-        v = value.toFixed(2);
-        icon.find ('[rata-role=latency]').text ('Latency: ' + `${v}` + 'ms');
+            target.text (value.split('\\').pop().split('/').pop().substring(0, 48));
     }
 
-    if (event.type == 'start')
+    if (event.type == 'change')
     {
-    }
-    else if (event.type == 'change')
-    {
-        if (event.uri == 'urn:brummer:ratatouille#Neural_Model')
-            check_neural_model(event.icon, event.value);
-        else if  (event.uri == 'urn:brummer:ratatouille#Neural_Model1')
-            check_neural_model1(event.icon, event.value);
-        else if  (event.uri == 'urn:brummer:ratatouille#irfile')
-            check_irfile(event.icon, event.value);
-        else if  (event.uri == 'urn:brummer:ratatouille#irfile1')
-            check_irfile1(event.icon, event.value);
+        var base = 'urn:brummer:ratatouille#';
+        if (event.uri == base + 'Neural_Model')
+            set_path (event.icon, 'SlotA', event.value, '-- choose a NAM/AIDA-X model --');
+        else if (event.uri == base + 'Neural_Model1')
+            set_path (event.icon, 'SlotB', event.value, '-- choose a NAM/AIDA-X model --');
+        else if (event.uri == base + 'irfile')
+            set_path (event.icon, 'IrA', event.value, '-- choose an IR file --');
+        else if (event.uri == base + 'irfile1')
+            set_path (event.icon, 'IrB', event.value, '-- choose an IR file --');
         else if (event.symbol == 'ms_latency')
-            set_latency(event.icon, event.value);
-
+            event.icon.find ('[ratatouille-role=latency]').text (event.value.toFixed(2) + ' ms');
+        else if (event.symbol == 'Xrun')
+            event.icon.find ('[ratatouille-role=xruns]').text (event.value);
     }
 }

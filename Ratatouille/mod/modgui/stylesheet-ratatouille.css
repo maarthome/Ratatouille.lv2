@@ -1,341 +1,90 @@
-/* STYLES FOR THE RATATOUILLE PEDAL */
+/* STYLES FOR THE RATATOUILLE PEDAL - generated from the layout spec */
 
-@import url(/fonts/nexa/stylesheet.css);
-@import url(/fonts/questrial/stylesheet.css);
-
-
-/* = CONTAINER
-================================================ */
-.mod-pedal-ratatouille{{{cns}}} {
+.mod-pedal-ratatouille {
     background-image:url(/resources/pedals/Ratatouille.png{{{ns}}});
-    background-position:center center;
+    background-size:610px 450px;
+    width:610px;
+    height:450px;
+    position:relative;
+}
+.mod-pedal-ratatouille .mod-knob { position:absolute; overflow:hidden; }
+.mod-pedal-ratatouille .mod-knob-title { display:none; }
+.mod-pedal-ratatouille .mod-knob-image {
+    background-image:url(/resources/knobs/knob.png{{{ns}}});
     background-repeat:no-repeat;
-    background-size:595px 403px;
-    height:403px;
+}
+.mod-pedal-ratatouille .mod-switch { position:absolute; }
+.mod-pedal-ratatouille .mod-switch-image { background-repeat:no-repeat; }
+.mod-pedal-ratatouille .mod-filerow {
     position:absolute;
-    width:595px;
-    border-radius: 21px;
+    font-family:'Questrial',sans-serif;
+    font-size:13px;
+    color:#cfcfcf;
 }
-
-/* PORTS
-================================================ */
-
-.mod-pedal-ratatouille{{{cns}}} .mod-pedal-input,
-.mod-pedal-ratatouille{{{cns}}} .mod-pedal-output {
-    top: 96px;
-}
-
-/* POWER SWITCH ON/OFF GENERAL 
-================================================*/
-.mod-pedal-ratatouille{{{cns}}} .mod-powerswitch {
-    margin-left: 495px ;
-    margin-top: 12px ;
-    cursor: pointer;
-    float: left;
-    position: absolute;
-    height: 30px;
-    width: 60px;
-    z-index:40;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .mod-powerswitch-image {
-    background-image: url(/resources/switches/powerswitch.png{{{ns}}});
-    background-position: 0px 0px;
-    background-repeat: no-repeat;
-    background-size: auto 30px;
-    height: 30px;
-    width: 60px;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .mod-powerswitch-image.on {
-    background-position: -60px 0px;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .mod-powerswitch-image.off {
-    background-position: 0px 0px;
-}
-
-/* BUFFER SWITCH ON/OFF 
-================================================*/
-.mod-pedal-ratatouille{{{cns}}} .mod-bufferswitch {
-    margin-left: 45px ;
-    margin-top: 12px ;
-    cursor: pointer;
-    float: left;
-    position: absolute;
-    height: 32px;
-    width: 30px;
-    z-index:40;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .mod-bufferswitch-image {
-    background-image: url(/resources/switches/powerswitch.png{{{ns}}});
-    background-position: 0px 0px;
-    background-repeat: no-repeat;
-    background-size: auto 15px;
-    height: 15px;
-    width: 30px;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .mod-bufferswitch-image.on {
-    background-position: -30px 0px;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .mod-bufferswitch-image.off {
-    background-position: 0px 0px;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .mod-bufferswitch .mod-switch-title {
-    font-family: "Helvetica Neue",Helvetica,Arial,sans-serif;
-    font-size: 10px;
-    font-weight: bold;
-    left: 0;
-    color:#888;
-    position: absolute;
-    right: 0;
-    margin-top: 17px;
-    top: 0;
-    z-index: 1;
-}
-
-/* LATENCY REPORT
-================================================*/
-.mod-pedal-ratatouille{{{cns}}} .buffertext {
-    position: absolute;
-    margin-top: 29px;
-    width: 60%;
-    height: 100%;
-    text-align: center;
-    font-family: "Helvetica Neue",Helvetica,Arial,Sans-serif;
-    font-weight: bold;
-    font-size: 10px;
-    color: #888;
-    z-index: 1;
-}
-
-/* PHASE SWITCH ON/OFF 
-================================================*/
-.mod-pedal-ratatouille{{{cns}}} .mod-phaseswitch {
-    margin-left: 95px ;
-    margin-top: 12px ;
-    cursor: pointer;
-    float: left;
-    position: absolute;
-    height: 32px;
-    width: 30px;
-    z-index:40;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .mod-phaseswitch-image {
-    background-image: url(/resources/switches/powerswitch.png{{{ns}}});
-    background-position: 0px 0px;
-    background-repeat: no-repeat;
-    background-size: auto 15px;
-    height: 15px;
-    width: 30px;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .mod-phaseswitch-image.on {
-    background-position: -30px 0px;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .mod-phaseswitch-image.off {
-    background-position: 0px 0px;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .mod-phaseswitch .mod-switch-title {
-    font-family: "Helvetica Neue",Helvetica,Arial,sans-serif;
-    font-size: 10px;
-    font-weight: bold;
-    left: 0;
-    color:#888;
-    position: absolute;
-    right: 0;
-    margin-top: 17px;
-    top: 0;
-    z-index: 1;
-}
-
-/* = SWITCH ON/OFF
-================================================  */
-.mod-pedal-ratatouille{{{cns}}} .mod-switch {
-    margin-left: 10px ;
-    margin-top: 3px ;
-    cursor: pointer;
-    float: left;
-    height: 20px;
-    position: relative;
-    top: 0px;
-    width: 20px;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .mod-switch-image {
-    background-image: url(/resources/switches/normalize.png{{{ns}}});
-    background-position: 0px 0px;
-    background-repeat: no-repeat;
-    background-size: auto 20px;
-    height: 20px;
-    width: 20px;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .mod-switch-image.on {
-    background-position: -20px 0px;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .mod-switch-image.off {
-    background-position: 0px 0px;
-}
-
-/* = Button ON/OFF
-================================================  */
-.mod-pedal-ratatouille{{{cns}}} .mod-switch2 {
-    margin-top: 3px ;
-    cursor: pointer;
-    float: right;
-    height: 20px;
-    position: relative;
-    top: 0px;
-    width: 20px;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .mod-button-image {
-    background-image: url(/resources/switches/eject.png{{{ns}}});
-    background-position: 0px 0px;
-    background-repeat: no-repeat;
-    background-size: auto 20px;
-    height: 20px;
-    width: 20px;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .mod-button-image.on {
-    background-position: -20px 0px;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .mod-button-image.off {
-    background-position: 0px 0px;
-}
-
-/* = KNOBS
-================================================ */
-.mod-pedal-ratatouille{{{cns}}} .mod-control-group {
-    margin:10px !important; 
-    position:relative;
-    text-align:center;
-    z-index:30;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .top {
-    margin-top:73px !important;
-    margin-right:0px !important;
-    margin-left:0px !important;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .bottom {
-    margin-top:0px ;
-    margin-right:0px ;
-    margin-left:0px ;
-    width: 590px;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .mod-control-group .mod-knob {
+.mod-pedal-ratatouille .mod-filerow .mod-enumerated-selected {
+    background:#101010;
+    border:1px solid #3a3a3a;
+    border-radius:4px;
+    padding:6px 10px;
     overflow:hidden;
-    position:relative;
+    text-overflow:ellipsis;
+    white-space:nowrap;
 }
-
-.mod-pedal-ratatouille{{{cns}}} .mod-control-group .mod-knob .mod-knob-image {
-    background-repeat:no-repeat;
-    background-size:auto 90px;
-    height:90px;
-    width:90px;
-    margin-bottom: 0px;
-    margin-top: 10px;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .mod-control-group .mod-knob {
-    display:inline-block;
-    height:140px;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .mod-control-group .mod-knob-title {
-    font-family: "Helvetica Neue",Helvetica,Arial,sans-serif;
-    font-size: 14px;
-    font-weight: bold;
-    left: 0;
-    color:#fff;
-    position: absolute;
-    right: 0;
-    text-transform: uppercase;
-    margin-top: 105px;
-    top: 0;
-    z-index: 1;
-}
-
-/* = ENUMERATED LIST
-================================================ */
-.mod-pedal-ratatouille{{{cns}}} .mod-enumerated-group {
-    height:31px;
-    margin:20px 30px 0 !important;
-    position:relative;
-    width:525px;
-    z-index:35;
-    margin-bottom:10px !important;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .mod-enumerated {
-    margin-left: 90px;
-    margin-bottom: 12px;
-/*     display:inline-block; */
-    background-position:right center;
-    background-repeat:no-repeat;
-    font-size:14px;
-    font-weight:bold;
-    color:#fff;
-    left:0;
-    line-height:2;
-    overflow:hidden;
-    position:initial;
-    right:0;
-    text-align:left;
-    z-index: 40;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .mod-enumerated .mod-enumerated-selected {
-    border-radius:4px 4px 0 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: -webkit-box;
-    -webkit-line-clamp: 1;
-           line-clamp: 1;
-    -webkit-box-orient: vertical;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .mod-enumerated .mod-enumerated-list {
+.mod-pedal-ratatouille .mod-filerow .mod-enumerated-list {
     display:none;
-    color:#fff;
+    position:absolute;
+    z-index:60;
     width:100%;
+    max-height:220px;
+    overflow-y:auto;
+    background:#101010;
+    border:1px solid #3a3a3a;
+    color:#e0e0e0;
 }
-
-.mod-pedal-ratatouille{{{cns}}} .mod-enumerated .mod-enumerated-list {
-    background-color:rgba(0,0,0,.9);
-    display:none;
-    height:230px;
-    overflow:auto;
+.mod-pedal-ratatouille .mod-filerow .mod-enumerated-list > div { padding:4px 10px; }
+.mod-pedal-ratatouille .mod-readout {
     position:absolute;
-    z-index: 50 !important;
+    font-family:'Questrial',sans-serif;
+    font-size:11px;
+    color:#aaaaaa;
 }
-
-.mod-pedal-ratatouille{{{cns}}} .mod-enumerated .mod-enumerated-list > div {
-    padding:3px 9px;
-}
-
-.mod-pedal-ratatouille{{{cns}}} .mod-enumerated .mod-enumerated-list > div:hover {
-    background-color:rgba(255,255,255,.2);
-    cursor:pointer;
-}
-
-/* = KNOBS
-================================================ */
-.mod-pedal-ratatouille{{{cns}}} .mod-control-group .mod-knob .mod-knob-image
-{
-    background-image:url(/resources/knobs/knob.png{{{ns}}})
-}
+.mod-pedal-ratatouille .knob0 { left:40px; top:112px; width:78px; height:78px; }
+.mod-pedal-ratatouille .knob0 .mod-knob-image { width:78px; height:78px; background-size:auto 78px; }
+.mod-pedal-ratatouille .knob1 { left:151px; top:112px; width:78px; height:78px; }
+.mod-pedal-ratatouille .knob1 .mod-knob-image { width:78px; height:78px; background-size:auto 78px; }
+.mod-pedal-ratatouille .knob2 { left:263px; top:112px; width:78px; height:78px; }
+.mod-pedal-ratatouille .knob2 .mod-knob-image { width:78px; height:78px; background-size:auto 78px; }
+.mod-pedal-ratatouille .knob3 { left:374px; top:112px; width:78px; height:78px; }
+.mod-pedal-ratatouille .knob3 .mod-knob-image { width:78px; height:78px; background-size:auto 78px; }
+.mod-pedal-ratatouille .knob4 { left:507px; top:215px; width:78px; height:78px; }
+.mod-pedal-ratatouille .knob4 .mod-knob-image { width:78px; height:78px; background-size:auto 78px; }
+.mod-pedal-ratatouille .knob5 { left:26px; top:330px; width:74px; height:74px; }
+.mod-pedal-ratatouille .knob5 .mod-knob-image { width:74px; height:74px; background-size:auto 74px; }
+.mod-pedal-ratatouille .sw0 { left:176px; top:50px; width:40px; height:20px; }
+.mod-pedal-ratatouille .sw0 .mod-switch-image { width:40px; height:20px; background-image:url(/resources/switches/switch3.png{{{ns}}}); background-size:auto 20px; }
+.mod-pedal-ratatouille .sw1 { left:264px; top:50px; width:40px; height:20px; }
+.mod-pedal-ratatouille .sw1 .mod-switch-image { width:40px; height:20px; background-image:url(/resources/switches/powerswitch.png{{{ns}}}); background-size:auto 20px; }
+.mod-pedal-ratatouille .sw2 { left:62px; top:224px; width:38px; height:20px; }
+.mod-pedal-ratatouille .sw2 .mod-switch-image { width:38px; height:20px; background-image:url(/resources/switches/normalize.png{{{ns}}}); background-size:auto 20px; }
+.mod-pedal-ratatouille .sw3 { left:414px; top:224px; width:24px; height:20px; }
+.mod-pedal-ratatouille .sw3 .mod-switch-image { width:24px; height:20px; background-image:url(/resources/switches/eject.png{{{ns}}}); background-size:auto 20px; }
+.mod-pedal-ratatouille .sw4 { left:62px; top:260px; width:38px; height:20px; }
+.mod-pedal-ratatouille .sw4 .mod-switch-image { width:38px; height:20px; background-image:url(/resources/switches/normalize.png{{{ns}}}); background-size:auto 20px; }
+.mod-pedal-ratatouille .sw5 { left:414px; top:260px; width:24px; height:20px; }
+.mod-pedal-ratatouille .sw5 .mod-switch-image { width:24px; height:20px; background-image:url(/resources/switches/eject.png{{{ns}}}); background-size:auto 20px; }
+.mod-pedal-ratatouille .sw6 { left:112px; top:354px; width:38px; height:20px; }
+.mod-pedal-ratatouille .sw6 .mod-switch-image { width:38px; height:20px; background-image:url(/resources/switches/normalize.png{{{ns}}}); background-size:auto 20px; }
+.mod-pedal-ratatouille .sw7 { left:414px; top:354px; width:24px; height:20px; }
+.mod-pedal-ratatouille .sw7 .mod-switch-image { width:24px; height:20px; background-image:url(/resources/switches/eject.png{{{ns}}}); background-size:auto 20px; }
+.mod-pedal-ratatouille .sw8 { left:112px; top:392px; width:38px; height:20px; }
+.mod-pedal-ratatouille .sw8 .mod-switch-image { width:38px; height:20px; background-image:url(/resources/switches/normalize.png{{{ns}}}); background-size:auto 20px; }
+.mod-pedal-ratatouille .sw9 { left:414px; top:392px; width:24px; height:20px; }
+.mod-pedal-ratatouille .sw9 .mod-switch-image { width:24px; height:20px; background-image:url(/resources/switches/eject.png{{{ns}}}); background-size:auto 20px; }
+.mod-pedal-ratatouille .file0 { left:108px; top:222px; width:298px; }
+.mod-pedal-ratatouille .file1 { left:108px; top:258px; width:298px; }
+.mod-pedal-ratatouille .file2 { left:158px; top:352px; width:248px; }
+.mod-pedal-ratatouille .file3 { left:158px; top:390px; width:248px; }
+.mod-pedal-ratatouille .readout0 { left:408px; top:56px; }
+.mod-pedal-ratatouille .readout1 { left:512px; top:56px; }
+.mod-pedal-ratatouille .mod-pedal-input { position:absolute; left:-32px; top:205px; }
+.mod-pedal-ratatouille .mod-pedal-output { position:absolute; right:-32px; top:205px; }

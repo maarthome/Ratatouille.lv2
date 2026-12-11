@@ -2,15 +2,15 @@
 
 .mod-pedal-ratatouille {
     background-image:url(/resources/pedals/Ratatouille.png{{{ns}}});
-    background-size:610px 450px;
-    width:610px;
-    height:450px;
+    background-size:602px 511px;
+    width:602px;
+    height:511px;
     position:relative;
 }
 .mod-pedal-ratatouille .mod-knob { position:absolute; overflow:hidden; }
 .mod-pedal-ratatouille .mod-knob-title { display:none; }
 .mod-pedal-ratatouille .mod-knob-image {
-    background-image:url(/resources/knobs/knob.png{{{ns}}});
+    background-image:url(/resources/knobs/knob_arc.png{{{ns}}});
     background-repeat:no-repeat;
 }
 .mod-pedal-ratatouille .mod-switch { position:absolute; }
@@ -48,43 +48,43 @@
     font-size:11px;
     color:#aaaaaa;
 }
-.mod-pedal-ratatouille .knob0 { left:40px; top:112px; width:78px; height:78px; }
-.mod-pedal-ratatouille .knob0 .mod-knob-image { width:78px; height:78px; background-size:auto 78px; }
-.mod-pedal-ratatouille .knob1 { left:151px; top:112px; width:78px; height:78px; }
-.mod-pedal-ratatouille .knob1 .mod-knob-image { width:78px; height:78px; background-size:auto 78px; }
-.mod-pedal-ratatouille .knob2 { left:263px; top:112px; width:78px; height:78px; }
-.mod-pedal-ratatouille .knob2 .mod-knob-image { width:78px; height:78px; background-size:auto 78px; }
-.mod-pedal-ratatouille .knob3 { left:374px; top:112px; width:78px; height:78px; }
-.mod-pedal-ratatouille .knob3 .mod-knob-image { width:78px; height:78px; background-size:auto 78px; }
-.mod-pedal-ratatouille .knob4 { left:507px; top:215px; width:78px; height:78px; }
-.mod-pedal-ratatouille .knob4 .mod-knob-image { width:78px; height:78px; background-size:auto 78px; }
-.mod-pedal-ratatouille .knob5 { left:26px; top:330px; width:74px; height:74px; }
-.mod-pedal-ratatouille .knob5 .mod-knob-image { width:74px; height:74px; background-size:auto 74px; }
-.mod-pedal-ratatouille .sw0 { left:176px; top:50px; width:40px; height:20px; }
-.mod-pedal-ratatouille .sw0 .mod-switch-image { width:40px; height:20px; background-image:url(/resources/switches/switch3.png{{{ns}}}); background-size:auto 20px; }
-.mod-pedal-ratatouille .sw1 { left:264px; top:50px; width:40px; height:20px; }
-.mod-pedal-ratatouille .sw1 .mod-switch-image { width:40px; height:20px; background-image:url(/resources/switches/powerswitch.png{{{ns}}}); background-size:auto 20px; }
-.mod-pedal-ratatouille .sw2 { left:62px; top:224px; width:38px; height:20px; }
-.mod-pedal-ratatouille .sw2 .mod-switch-image { width:38px; height:20px; background-image:url(/resources/switches/normalize.png{{{ns}}}); background-size:auto 20px; }
-.mod-pedal-ratatouille .sw3 { left:414px; top:224px; width:24px; height:20px; }
-.mod-pedal-ratatouille .sw3 .mod-switch-image { width:24px; height:20px; background-image:url(/resources/switches/eject.png{{{ns}}}); background-size:auto 20px; }
-.mod-pedal-ratatouille .sw4 { left:62px; top:260px; width:38px; height:20px; }
-.mod-pedal-ratatouille .sw4 .mod-switch-image { width:38px; height:20px; background-image:url(/resources/switches/normalize.png{{{ns}}}); background-size:auto 20px; }
-.mod-pedal-ratatouille .sw5 { left:414px; top:260px; width:24px; height:20px; }
-.mod-pedal-ratatouille .sw5 .mod-switch-image { width:24px; height:20px; background-image:url(/resources/switches/eject.png{{{ns}}}); background-size:auto 20px; }
-.mod-pedal-ratatouille .sw6 { left:112px; top:354px; width:38px; height:20px; }
-.mod-pedal-ratatouille .sw6 .mod-switch-image { width:38px; height:20px; background-image:url(/resources/switches/normalize.png{{{ns}}}); background-size:auto 20px; }
-.mod-pedal-ratatouille .sw7 { left:414px; top:354px; width:24px; height:20px; }
-.mod-pedal-ratatouille .sw7 .mod-switch-image { width:24px; height:20px; background-image:url(/resources/switches/eject.png{{{ns}}}); background-size:auto 20px; }
-.mod-pedal-ratatouille .sw8 { left:112px; top:392px; width:38px; height:20px; }
-.mod-pedal-ratatouille .sw8 .mod-switch-image { width:38px; height:20px; background-image:url(/resources/switches/normalize.png{{{ns}}}); background-size:auto 20px; }
-.mod-pedal-ratatouille .sw9 { left:414px; top:392px; width:24px; height:20px; }
-.mod-pedal-ratatouille .sw9 .mod-switch-image { width:24px; height:20px; background-image:url(/resources/switches/eject.png{{{ns}}}); background-size:auto 20px; }
-.mod-pedal-ratatouille .file0 { left:108px; top:222px; width:298px; }
-.mod-pedal-ratatouille .file1 { left:108px; top:258px; width:298px; }
-.mod-pedal-ratatouille .file2 { left:158px; top:352px; width:248px; }
-.mod-pedal-ratatouille .file3 { left:158px; top:390px; width:248px; }
-.mod-pedal-ratatouille .readout0 { left:408px; top:56px; }
-.mod-pedal-ratatouille .readout1 { left:512px; top:56px; }
-.mod-pedal-ratatouille .mod-pedal-input { position:absolute; left:-32px; top:205px; }
-.mod-pedal-ratatouille .mod-pedal-output { position:absolute; right:-32px; top:205px; }
+.mod-pedal-ratatouille .knob0 { left:38px; top:116px; width:80px; height:80px; }
+.mod-pedal-ratatouille .knob0 .mod-knob-image { width:80px; height:80px; background-size:auto 80px; }
+.mod-pedal-ratatouille .knob1 { left:150px; top:116px; width:80px; height:80px; }
+.mod-pedal-ratatouille .knob1 .mod-knob-image { width:80px; height:80px; background-size:auto 80px; }
+.mod-pedal-ratatouille .knob2 { left:261px; top:116px; width:80px; height:80px; }
+.mod-pedal-ratatouille .knob2 .mod-knob-image { width:80px; height:80px; background-size:auto 80px; }
+.mod-pedal-ratatouille .knob3 { left:373px; top:116px; width:80px; height:80px; }
+.mod-pedal-ratatouille .knob3 .mod-knob-image { width:80px; height:80px; background-size:auto 80px; }
+.mod-pedal-ratatouille .knob4 { left:498px; top:237px; width:88px; height:88px; }
+.mod-pedal-ratatouille .knob4 .mod-knob-image { width:88px; height:88px; background-size:auto 88px; }
+.mod-pedal-ratatouille .knob5 { left:34px; top:389px; width:68px; height:68px; }
+.mod-pedal-ratatouille .knob5 .mod-knob-image { width:68px; height:68px; background-size:auto 68px; }
+.mod-pedal-ratatouille .sw0 { left:176px; top:37px; width:36px; height:18px; }
+.mod-pedal-ratatouille .sw0 .mod-switch-image { width:36px; height:18px; background-image:url(/resources/switches/pill.png{{{ns}}}); background-size:auto 18px; }
+.mod-pedal-ratatouille .sw1 { left:268px; top:37px; width:36px; height:18px; }
+.mod-pedal-ratatouille .sw1 .mod-switch-image { width:36px; height:18px; background-image:url(/resources/switches/pill.png{{{ns}}}); background-size:auto 18px; }
+.mod-pedal-ratatouille .sw2 { left:57px; top:242px; width:40px; height:22px; }
+.mod-pedal-ratatouille .sw2 .mod-switch-image { width:40px; height:22px; background-image:url(/resources/switches/norm.png{{{ns}}}); background-size:auto 22px; }
+.mod-pedal-ratatouille .sw3 { left:446px; top:242px; width:22px; height:22px; }
+.mod-pedal-ratatouille .sw3 .mod-switch-image { width:22px; height:22px; background-image:url(/resources/switches/xbtn.png{{{ns}}}); background-size:auto 22px; }
+.mod-pedal-ratatouille .sw4 { left:57px; top:287px; width:40px; height:22px; }
+.mod-pedal-ratatouille .sw4 .mod-switch-image { width:40px; height:22px; background-image:url(/resources/switches/norm.png{{{ns}}}); background-size:auto 22px; }
+.mod-pedal-ratatouille .sw5 { left:446px; top:287px; width:22px; height:22px; }
+.mod-pedal-ratatouille .sw5 .mod-switch-image { width:22px; height:22px; background-image:url(/resources/switches/xbtn.png{{{ns}}}); background-size:auto 22px; }
+.mod-pedal-ratatouille .sw6 { left:160px; top:399px; width:40px; height:22px; }
+.mod-pedal-ratatouille .sw6 .mod-switch-image { width:40px; height:22px; background-image:url(/resources/switches/norm.png{{{ns}}}); background-size:auto 22px; }
+.mod-pedal-ratatouille .sw7 { left:446px; top:399px; width:22px; height:22px; }
+.mod-pedal-ratatouille .sw7 .mod-switch-image { width:22px; height:22px; background-image:url(/resources/switches/xbtn.png{{{ns}}}); background-size:auto 22px; }
+.mod-pedal-ratatouille .sw8 { left:160px; top:444px; width:40px; height:22px; }
+.mod-pedal-ratatouille .sw8 .mod-switch-image { width:40px; height:22px; background-image:url(/resources/switches/norm.png{{{ns}}}); background-size:auto 22px; }
+.mod-pedal-ratatouille .sw9 { left:446px; top:444px; width:22px; height:22px; }
+.mod-pedal-ratatouille .sw9 .mod-switch-image { width:22px; height:22px; background-image:url(/resources/switches/xbtn.png{{{ns}}}); background-size:auto 22px; }
+.mod-pedal-ratatouille .file0 { left:105px; top:240px; width:330px; }
+.mod-pedal-ratatouille .file1 { left:105px; top:285px; width:330px; }
+.mod-pedal-ratatouille .file2 { left:205px; top:397px; width:230px; }
+.mod-pedal-ratatouille .file3 { left:205px; top:442px; width:230px; }
+.mod-pedal-ratatouille .readout0 { left:420px; top:40px; }
+.mod-pedal-ratatouille .readout1 { left:512px; top:40px; }
+.mod-pedal-ratatouille .mod-pedal-input { position:absolute; left:-32px; top:235px; }
+.mod-pedal-ratatouille .mod-pedal-output { position:absolute; right:-32px; top:235px; }

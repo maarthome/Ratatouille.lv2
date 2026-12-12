@@ -34,9 +34,7 @@
 .mod-pedal-ratatouille{{{cns}}} .mod-switch-image { background-repeat:no-repeat; background-position:0 0; }
 .mod-pedal-ratatouille{{{cns}}} .mod-enumerated-group {
     position:absolute;
-    z-index:45;
 }
-.mod-pedal-ratatouille{{{cns}}} .mod-enumerated-group:hover { z-index:70; }
 .mod-pedal-ratatouille{{{cns}}} .mod-enumerated {
     position:initial;
     font-family:'Questrial',sans-serif;
@@ -68,6 +66,11 @@
     z-index:60 !important;
 }
 .mod-pedal-ratatouille{{{cns}}} .mod-enumerated .mod-enumerated-list > div { padding:3px 9px; }
+.mod-pedal-ratatouille{{{cns}}} .mod-enumerated .mod-browser-row {
+    color:#8fc2ea;
+    font-weight:bold;
+    background:rgba(255,255,255,.04);
+}
 .mod-pedal-ratatouille{{{cns}}} .mod-enumerated .mod-enumerated-list > div:hover {
     background-color:rgba(255,255,255,.2); cursor:pointer;
 }
@@ -130,9 +133,9 @@
 .mod-pedal-ratatouille{{{cns}}} .sw9 .mod-switch-image { width:19px; height:19px; background-image:url(/resources/switches/xbtn.png{{{ns}}}); background-size:38px 19px; }
 .mod-pedal-ratatouille{{{cns}}} .sw9 .mod-switch-image.on { background-position:-19px 0; }
 .mod-pedal-ratatouille{{{cns}}} .sw9 .mod-switch-image.off { background-position:0 0; }
-.mod-pedal-ratatouille{{{cns}}} .file0 { left:89px; top:204px; width:280px; }
-.mod-pedal-ratatouille{{{cns}}} .file1 { left:89px; top:242px; width:280px; }
-.mod-pedal-ratatouille{{{cns}}} .file2 { left:174px; top:337px; width:196px; }
-.mod-pedal-ratatouille{{{cns}}} .file3 { left:174px; top:376px; width:196px; }
+.mod-pedal-ratatouille{{{cns}}} .file0 { left:89px; top:204px; width:280px; z-index:56; }
+.mod-pedal-ratatouille{{{cns}}} .file1 { left:89px; top:242px; width:280px; z-index:55; }
+.mod-pedal-ratatouille{{{cns}}} .file2 { left:174px; top:337px; width:196px; z-index:54; }
+.mod-pedal-ratatouille{{{cns}}} .file3 { left:174px; top:376px; width:196px; z-index:53; }
 .mod-pedal-ratatouille{{{cns}}} .readout0 { left:257px; top:26px; }
 .mod-pedal-ratatouille{{{cns}}} .readout1 { left:406px; top:26px; }

@@ -16,6 +16,7 @@ function (event, funcs)
     function setup_browser (icon)
     {
         var q = window.jQuery || window.$;
+    var ALLTYPES = 'nammodel,aidadspmodel,nam,aidiax,json,ir,cabsim,wav,audio,audioloop,audiotrack,audiosample,speakercab,midiclip,h2drumkit,sf2,sfz,audiorecording';
         if (!q) return;
         icon.find ('.mod-enumerated').each (function () {
             var list = q(this).find ('.mod-enumerated-list');
@@ -23,6 +24,7 @@ function (event, funcs)
             if (opts.length == 0 || list.attr ('data-browser') == '1') return;
             list.attr ('data-browser', '1');
 
+            var extra_dirs = {};
             var root = null;
             opts.each (function () {
                 var p = q(this).attr ('mod-parameter-value') || '';
@@ -56,6 +58,11 @@ function (event, funcs)
                     if (d.substring (0, dir.length + 1) == dir + '/')
                         subs[d.substring (dir.length + 1).split ('/')[0]] = true;
                 });
+                // folders mod-ui knows from other file types, so the tree reads
+                // the same here as on the pedal's own display
+                for (var full in extra_dirs)
+                    if (full.substring (0, dir.length + 1) == dir + '/')
+                        subs[full.substring (dir.length + 1).split ('/')[0]] = true;
                 var names = Object.keys (subs).sort (function (a, b) {
                     return a.toLowerCase () > b.toLowerCase () ? 1 : -1;
                 });
@@ -66,6 +73,19 @@ function (event, funcs)
             }
 
             render (root);
+
+            q.getJSON ('/files/list?types=' + encodeURIComponent (ALLTYPES), function (data) {
+                var files = (data && data.files) || [];
+                for (var i = 0; i < files.length; i++) {
+                    var d = (files[i].fullname || '');
+                    d = d.substring (0, d.lastIndexOf ('/'));
+                    while (d.length > root.length && d.substring (0, root.length + 1) == root + '/') {
+                        extra_dirs[d] = true;
+                        d = d.substring (0, d.lastIndexOf ('/'));
+                    }
+                }
+                render (root);
+            });
         });
     }
 

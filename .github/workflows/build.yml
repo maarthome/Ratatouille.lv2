@@ -44,3 +44,42 @@ jobs:
           target: ${{ matrix.target }}
           extraargs: SSE_CFLAGS="" FFT_FLAG="" lv2
           pawpaw: true
+
+  # Pi 5 / pi-Stomp: aarch64 bundle with the MOD GUI *and* the native X11 UI.
+  linux-arm64-modapp:
+    strategy:
+      matrix:
+        target: [linux-arm64]
+    runs-on: ubuntu-24.04
+    permissions:
+        contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+      - uses: ./.github/actions
+        with:
+          target: ${{ matrix.target }}
+          postfix: -modapp
+          extraargs: modapp
+          pawpaw: true
+
+  # Same bundle without the X11 UI. Needs no cairo, so it survives even if
+  # PawPaw has no linux-arm64 stack.
+  linux-arm64-modgui:
+    strategy:
+      matrix:
+        target: [linux-arm64]
+    runs-on: ubuntu-24.04
+    permissions:
+        contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+      - uses: ./.github/actions
+        with:
+          target: ${{ matrix.target }}
+          postfix: -modgui-arm64
+          extraargs: mod
+          pawpaw: false

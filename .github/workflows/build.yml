@@ -46,11 +46,14 @@ jobs:
           pawpaw: true
 
   # Pi 5 / pi-Stomp: aarch64 bundle with the MOD GUI *and* the native X11 UI.
+  # Built on GitHub's own arm64 runner rather than cross-compiled: the ports
+  # archive runs a revision behind on gcc-14, so multiarch on an amd64 runner
+  # cannot resolve libgcc-s1:arm64 at all.
   linux-arm64-modapp:
     strategy:
       matrix:
-        target: [linux-arm64]
-    runs-on: ubuntu-24.04
+        target: [linux]
+    runs-on: ubuntu-24.04-arm
     permissions:
         contents: write
     steps:
@@ -65,12 +68,12 @@ jobs:
           pawpaw: true
 
   # Same bundle without the X11 UI. Needs no cairo, so it survives even if
-  # PawPaw has no linux-arm64 stack.
+  # PawPaw has no stack for this target.
   linux-arm64-modgui:
     strategy:
       matrix:
-        target: [linux-arm64]
-    runs-on: ubuntu-24.04
+        target: [linux]
+    runs-on: ubuntu-24.04-arm
     permissions:
         contents: write
     steps:

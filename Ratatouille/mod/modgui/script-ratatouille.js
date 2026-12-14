@@ -75,7 +75,6 @@ function (event, funcs)
                 {
                     o.attr ('data-kind', 'file');
                     o.attr ('data-dir', up (clean (raw)));
-                    o.attr ('data-base', o.text ().replace (/^\s+|\s+$/g, ''));
                     leaves[up (clean (raw))] = true;
                 }
             });
@@ -122,20 +121,14 @@ function (event, funcs)
         {
             g.dir = dir;
             g.list.find ('.mod-browser-row').remove ();
+            // a folder holds what is in it: the folders below it, added as rows
+            // further down, and its own files -- nothing from deeper in
             g.opts.each (function () {
                 var o = q(this), k = o.attr ('data-kind');
-                if (k == 'special') { o.show (); return; }
-                if (k == 'dir') { o.hide (); return; }
-                var d = o.attr ('data-dir');
-                if (d == dir)
-                    o.text (o.attr ('data-base')).show ();
-                else if (d.substring (0, dir.length + 1) == dir + '/')
-                    // further down the tree: still listed, with the way to it,
-                    // so the list at the top holds every file there is and the
-                    // folder rows only narrow it
-                    o.text (d.substring (dir.length + 1) + '/' + o.attr ('data-base')).show ();
-                else
-                    o.hide ();
+                if (k == 'special') o.show ();
+                else if (k == 'dir') o.hide ();
+                else if (o.attr ('data-dir') == dir) o.show ();
+                else o.hide ();
             });
             var names = [];
             for (var f in known)

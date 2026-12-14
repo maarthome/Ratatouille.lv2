@@ -148,6 +148,8 @@
 .mod-pedal-ratatouille{{{cns}}} .sw9 .mod-switch-image { width:19px; height:19px; background-image:url(/resources/switches/xbtn.png{{{ns}}}); background-size:38px 19px; }
 .mod-pedal-ratatouille{{{cns}}} .sw9 .mod-switch-image.on { background-position:-19px 0; }
 .mod-pedal-ratatouille{{{cns}}} .sw9 .mod-switch-image.off { background-position:0 0; }
+/* placed by the script, from the property each row carries */
+.mod-pedal-ratatouille{{{cns}}} .file-slot { display:none; }
 .mod-pedal-ratatouille{{{cns}}} .file0 { left:89px; top:204px; width:280px; z-index:56; }
 .mod-pedal-ratatouille{{{cns}}} .file1 { left:89px; top:242px; width:280px; z-index:55; }
 .mod-pedal-ratatouille{{{cns}}} .file2 { left:174px; top:337px; width:196px; z-index:54; }

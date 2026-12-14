@@ -11,6 +11,31 @@ function (event, funcs)
             target.text (value.split('\\').pop().split('/').pop().substring(0, 48));
     }
 
+    // mod-ui numbers effect.parameters over every patch property the plugin
+    // has, so one new non-file property upstream shifts every file row into
+    // the wrong slot -- or off the plate altogether, which is what happened to
+    // the IR rows here. Each row is placed by its own property instead.
+    var SLOTS = {
+        'Neural_Model':  ['file0', 'SlotA'],
+        'Neural_Model1': ['file1', 'SlotB'],
+        'irfile':        ['file2', 'IrA'],
+        'irfile1':       ['file3', 'IrB']
+    };
+
+    function place_files (icon)
+    {
+        var q = window.jQuery || window.$;
+        if (!q) return;
+        icon.find ('.file-slot').each (function () {
+            var g = q(this);
+            var uri = g.find ('.mod-enumerated').attr ('mod-parameter-uri') || '';
+            var slot = SLOTS[uri.split ('#').pop ()];
+            if (!slot) return;          // a property this plate has no room for
+            g.addClass (slot[0]).show ();
+            g.find ('.mod-enumerated-selected').attr ('ratatouille-role', slot[1]);
+        });
+    }
+
     // Folder browsing over MOD's flat file list, plus the folder button that
     // opens it: the native UI's folder button opens a file browser, so this one
     // opens the list on the folder of the loaded file.
@@ -160,7 +185,7 @@ function (event, funcs)
 
     if (event.type == 'start')
     {
-        try { setup_browser (event.icon); } catch (e) { }
+        try { place_files (event.icon); setup_browser (event.icon); } catch (e) { }
     }
     else if (event.type == 'change')
     {

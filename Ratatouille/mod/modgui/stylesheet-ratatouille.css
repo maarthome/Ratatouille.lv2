@@ -46,7 +46,7 @@
     background:rgba(0,0,0,.55);
     border:1px solid #3a4049;
     border-radius:6px;
-    padding:6px 12px;
+    padding:6px 12px 6px 28px;
     overflow:hidden;
     text-overflow:ellipsis;
     white-space:nowrap;
@@ -74,6 +74,21 @@
 .mod-pedal-ratatouille{{{cns}}} .mod-enumerated .mod-enumerated-list > div:hover {
     background-color:rgba(255,255,255,.2); cursor:pointer;
 }
+.mod-pedal-ratatouille{{{cns}}} .mod-folder-btn {
+    position:absolute;
+    left:7px;
+    top:50%;
+    margin-top:-7px;
+    width:15px;
+    height:13px;
+    cursor:pointer;
+    z-index:61;
+    opacity:.85;
+    background-repeat:no-repeat;
+    background-position:0 0;
+    background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='13' viewBox='0 0 15 13'%3E%3Cpath d='M1 11V2.2c0-.4.3-.7.7-.7h3.4l1.3 1.5h6.9c.4 0 .7.3.7.7V11c0 .4-.3.7-.7.7H1.7C1.3 11.7 1 11.4 1 11z' fill='%231a2029' stroke='%238fc2ea' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.mod-pedal-ratatouille{{{cns}}} .mod-folder-btn:hover { opacity:1; }
 .mod-pedal-ratatouille{{{cns}}} .mod-readout {
     position:absolute;
     font-family:'Questrial',sans-serif;

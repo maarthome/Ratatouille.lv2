@@ -138,7 +138,21 @@ runs:
         echo "deb [arch=arm64] http://ports.ubuntu.com/ubuntu-ports ${{ env.UBUNTU_CODENAME }}-updates main restricted universe multiverse" | sudo tee -a /etc/apt/sources.list.d/ports-arm64.list
         echo "deb [arch=arm64] http://ports.ubuntu.com/ubuntu-ports ${{ env.UBUNTU_CODENAME }}-backports main restricted universe multiverse" | sudo tee -a /etc/apt/sources.list.d/ports-arm64.list
         sudo apt-get update -qq
-        sudo apt-get install -y --allow-downgrades g++-aarch64-linux-gnu libasound2-dev:arm64 libdbus-1-dev:arm64 libgl1-mesa-dev:arm64 libglib2.0-dev:arm64 liblo-dev:arm64 libx11-dev:arm64 libxcursor-dev:arm64 libxext-dev:arm64 libxrandr-dev:arm64 libpcre3-dev:arm64 gperf qemu-user-static
+        # multiarch wants the core libs on the exact same version on both
+        # architectures, and "Fix GitHub's mess" above leaves amd64 libc6 on
+        # noble-updates while libgcc-s1 and libstdc++6 stay on the release
+        # pocket. Left to itself apt picks the newest arm64 build of each,
+        # cannot match, and calls them "not installable". So ask for the
+        # versions this runner actually has.
+        PINS=""
+        for p in libc6 libgcc-s1 libstdc++6; do
+          v="$(dpkg-query -W -f='${Version}' $p:amd64 2>/dev/null || true)"
+          if [ -n "$v" ] && apt-cache show "$p:arm64=$v" >/dev/null 2>&1; then
+            PINS="$PINS $p:arm64=$v"
+          fi
+        done
+        echo "arm64 core libs pinned to:$PINS"
+        sudo apt-get install -y --allow-downgrades $PINS g++-aarch64-linux-gnu libasound2-dev:arm64 libdbus-1-dev:arm64 libgl1-mesa-dev:arm64 libglib2.0-dev:arm64 liblo-dev:arm64 libx11-dev:arm64 libxcursor-dev:arm64 libxext-dev:arm64 libxrandr-dev:arm64 libpcre3-dev:arm64 gperf qemu-user-static
         sudo apt-get clean
     - name: Setup dependencies (linux-armhf)
       if: ${{ inputs.target == 'linux-armhf' }}

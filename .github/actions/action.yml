@@ -144,15 +144,15 @@ runs:
         # pocket. Left to itself apt picks the newest arm64 build of each,
         # cannot match, and calls them "not installable". So ask for the
         # versions this runner actually has.
-        PINS=""
         for p in libc6 libgcc-s1 libstdc++6; do
-          v="$(dpkg-query -W -f='${Version}' $p:amd64 2>/dev/null || true)"
-          if [ -n "$v" ] && apt-cache show "$p:arm64=$v" >/dev/null 2>&1; then
-            PINS="$PINS $p:arm64=$v"
-          fi
+          echo "== $p: amd64 $(dpkg-query -W -f='${Version}' $p:amd64 2>/dev/null) =="
+          apt-cache policy $p:arm64 | head -3
         done
-        echo "arm64 core libs pinned to:$PINS"
-        sudo apt-get install -y --allow-downgrades $PINS g++-aarch64-linux-gnu libasound2-dev:arm64 libdbus-1-dev:arm64 libgl1-mesa-dev:arm64 libglib2.0-dev:arm64 liblo-dev:arm64 libx11-dev:arm64 libxcursor-dev:arm64 libxext-dev:arm64 libxrandr-dev:arm64 libpcre3-dev:arm64 gperf qemu-user-static
+        # Naming the amd64 packages alongside the arm64 ones lets apt settle on
+        # a version both architectures have. Pinning arm64 to whatever amd64
+        # happens to carry does not work: the runner's libgcc-s1/libstdc++6 are
+        # on a revision the ports archive never published.
+        sudo apt-get install -y --allow-downgrades libc6 libc6:arm64 libgcc-s1 libgcc-s1:arm64 libstdc++6 libstdc++6:arm64 g++-aarch64-linux-gnu libasound2-dev:arm64 libdbus-1-dev:arm64 libgl1-mesa-dev:arm64 libglib2.0-dev:arm64 liblo-dev:arm64 libx11-dev:arm64 libxcursor-dev:arm64 libxext-dev:arm64 libxrandr-dev:arm64 libpcre3-dev:arm64 gperf qemu-user-static
         sudo apt-get clean
     - name: Setup dependencies (linux-armhf)
       if: ${{ inputs.target == 'linux-armhf' }}

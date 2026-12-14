@@ -135,10 +135,13 @@ runs:
         sudo sed -i "s/deb http/deb [arch=amd64] http/" /etc/apt/sources.list
         sudo sed -i "s/deb mirror/deb [arch=amd64] mirror/" /etc/apt/sources.list
         echo "deb [arch=arm64] http://ports.ubuntu.com/ubuntu-ports ${{ env.UBUNTU_CODENAME }} main restricted universe multiverse" | sudo tee /etc/apt/sources.list.d/ports-arm64.list
-        echo "deb [arch=arm64] http://ports.ubuntu.com/ubuntu-ports ${{ env.UBUNTU_CODENAME }}-updates main restricted universe multiverse" | sudo tee -a /etc/apt/sources.list.d/ports-arm64.list
-        echo "deb [arch=arm64] http://ports.ubuntu.com/ubuntu-ports ${{ env.UBUNTU_CODENAME }}-backports main restricted universe multiverse" | sudo tee -a /etc/apt/sources.list.d/ports-arm64.list
+        # Release pocket only. "Fix GitHub's mess" above pins the runner's
+        # amd64 libc6/libgcc-s1/libstdc++6 to the release pocket, and multiarch
+        # needs both architectures on the very same version -- with -updates in
+        # here apt pulls a newer arm64 libc6 and gives up with "held broken
+        # packages", which is what killed every arm64 build so far.
         sudo apt-get update -qq
-        sudo apt-get install -yqq --allow-downgrades g++-aarch64-linux-gnu libasound2-dev:arm64 libdbus-1-dev:arm64 libgl1-mesa-dev:arm64 libglib2.0-dev:arm64 liblo-dev:arm64 libx11-dev:arm64 libxcursor-dev:arm64 libxext-dev:arm64 libxrandr-dev:arm64 libpcre3-dev:arm64 gperf qemu-user-static
+        sudo apt-get install -y --allow-downgrades g++-aarch64-linux-gnu libasound2-dev:arm64 libdbus-1-dev:arm64 libgl1-mesa-dev:arm64 libglib2.0-dev:arm64 liblo-dev:arm64 libx11-dev:arm64 libxcursor-dev:arm64 libxext-dev:arm64 libxrandr-dev:arm64 libpcre3-dev:arm64 gperf qemu-user-static
         sudo apt-get clean
     - name: Setup dependencies (linux-armhf)
       if: ${{ inputs.target == 'linux-armhf' }}

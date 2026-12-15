@@ -136,7 +136,9 @@ runs:
       if: ${{ inputs.target == 'linux-arm64' }}
       shell: bash
       run: |
-        sudo dpkg --add-architecture arm64
+        if [ "$(dpkg --print-architecture)" = "amd64" ]; then
+          sudo dpkg --add-architecture arm64
+        fi
         sudo sed -i "s/deb http/deb [arch=amd64] http/" /etc/apt/sources.list
         sudo sed -i "s/deb mirror/deb [arch=amd64] mirror/" /etc/apt/sources.list
         echo "deb [arch=arm64] http://ports.ubuntu.com/ubuntu-ports ${{ env.UBUNTU_CODENAME }} main restricted universe multiverse" | sudo tee /etc/apt/sources.list.d/ports-arm64.list
@@ -163,7 +165,9 @@ runs:
       if: ${{ inputs.target == 'linux-armhf' }}
       shell: bash
       run: |
-        sudo dpkg --add-architecture armhf
+        if [ "$(dpkg --print-architecture)" = "amd64" ]; then
+          sudo dpkg --add-architecture armhf
+        fi
         sudo sed -i "s/deb http/deb [arch=amd64] http/" /etc/apt/sources.list
         sudo sed -i "s/deb mirror/deb [arch=amd64] mirror/" /etc/apt/sources.list
         echo "deb [arch=armhf] http://ports.ubuntu.com/ubuntu-ports ${{ env.UBUNTU_CODENAME }} main restricted universe multiverse" | sudo tee /etc/apt/sources.list.d/ports-armhf.list
@@ -176,7 +180,9 @@ runs:
       if: ${{ inputs.target == 'linux-i386' || inputs.target == 'linux-i686' }}
       shell: bash
       run: |
-        sudo dpkg --add-architecture i386
+        if [ "$(dpkg --print-architecture)" = "amd64" ]; then
+          sudo dpkg --add-architecture i386
+        fi
         sudo apt-get update -qq
         sudo apt-get install -yqq --allow-downgrades g++-i686-linux-gnu libasound2-dev:i386 libdbus-1-dev:i386 libgl1-mesa-dev:i386 libglib2.0-dev:i386 liblo-dev:i386 libx11-dev:i386 libxcursor-dev:i386 libxext-dev:i386 libxrandr-dev:i386 gperf
         sudo apt-get clean
@@ -184,7 +190,9 @@ runs:
       if: ${{ inputs.target == 'linux-riscv64' }}
       shell: bash
       run: |
-        sudo dpkg --add-architecture riscv64
+        if [ "$(dpkg --print-architecture)" = "amd64" ]; then
+          sudo dpkg --add-architecture riscv64
+        fi
         sudo sed -i "s/deb http/deb [arch=amd64] http/" /etc/apt/sources.list
         sudo sed -i "s/deb mirror/deb [arch=amd64] mirror/" /etc/apt/sources.list
         echo "deb [arch=riscv64] http://ports.ubuntu.com/ubuntu-ports ${{ env.UBUNTU_CODENAME }} main restricted universe multiverse" | sudo tee /etc/apt/sources.list.d/ports-riscv64.list
@@ -209,7 +217,9 @@ runs:
       if: ${{ inputs.target == 'win32' }}
       shell: bash
       run: |
-        sudo dpkg --add-architecture i386
+        if [ "$(dpkg --print-architecture)" = "amd64" ]; then
+          sudo dpkg --add-architecture i386
+        fi
         sudo apt-get update -qq
         sudo apt-get install -yqq --allow-downgrades binutils-mingw-w64-i686 g++-mingw-w64-i686 mingw-w64 gperf wine-stable:i386 xvfb
         sudo apt-get clean
@@ -217,7 +227,9 @@ runs:
       if: ${{ inputs.target == 'win64' }}
       shell: bash
       run: |
-        sudo dpkg --add-architecture i386
+        if [ "$(dpkg --print-architecture)" = "amd64" ]; then
+          sudo dpkg --add-architecture i386
+        fi
         sudo apt-get update -qq
         sudo apt-get install -yqq --allow-downgrades binutils-mingw-w64-x86-64 g++-mingw-w64-x86-64 mingw-w64 gperf wine-stable xvfb
         sudo apt-get clean

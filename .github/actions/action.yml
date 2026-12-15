@@ -116,7 +116,16 @@ runs:
         echo "PAWPAW_SKIP_LTO=${PAWPAW_SKIP_LTO}" >> $GITHUB_ENV
         # pawpaw target
         PAWPAW_TARGET="${{ inputs.target }}"
-        [[ "${PAWPAW_TARGET}" = "linux" || "${PAWPAW_TARGET}" = "pluginval" || "${PAWPAW_TARGET}" = "plugin-validation" ]] && PAWPAW_TARGET=linux-x86_64
+        # 'linux' means whatever this runner is. Calling it linux-x86_64 on an
+        # arm64 runner is what sent PawPaw after :amd64 packages; PawPaw's own
+        # linux-aarch64 target skips the cross toolchain when already on aarch64.
+        if [[ "${PAWPAW_TARGET}" = "linux" || "${PAWPAW_TARGET}" = "pluginval" || "${PAWPAW_TARGET}" = "plugin-validation" ]]; then
+          case "$(dpkg --print-architecture)" in
+            arm64) PAWPAW_TARGET=linux-aarch64 ;;
+            armhf) PAWPAW_TARGET=linux-armhf ;;
+            *)     PAWPAW_TARGET=linux-x86_64 ;;
+          esac
+        fi
         [[ "${PAWPAW_TARGET}" = "macos" ]] && PAWPAW_TARGET=macos-universal
         [[ "${PAWPAW_TARGET}" = "macos-intel" ]] && PAWPAW_TARGET=macos
         echo "PAWPAW_TARGET=${PAWPAW_TARGET}" >> $GITHUB_ENV
@@ -129,7 +138,7 @@ runs:
       uses: actions/cache@v3
       with:
         path: ~/PawPawBuilds
-        key: pawpaw-${{ inputs.target }}-v${{ env.PAWPAW_CACHE_VERSION }}-${{ inputs.lto }}
+        key: pawpaw-${{ inputs.target }}-${{ runner.arch }}-v${{ env.PAWPAW_CACHE_VERSION }}-${{ inputs.lto }}
 
     # setup dependencies
     - name: Setup dependencies (linux-arm64)
@@ -287,25 +296,6 @@ runs:
         git clone https://github.com/DISTRHO/PawPaw.git
         git -C PawPaw checkout ${{ env.PAWPAW_COMMIT_HASH }}
         echo t1
-        if [ "$(dpkg --print-architecture)" != "amd64" ]; then
-          sudo dpkg --remove-architecture amd64 2>/dev/null || true
-          sudo rm -f /etc/apt/sources.list.d/*amd64*.list /etc/apt/sources.list.d/*amd64*.sources
-          sudo sed -i -E "s/\[arch=([^]]*,)?amd64(,[^]]*)?\]//g; s/\[arch=\]//g" /etc/apt/sources.list /etc/apt/sources.list.d/*.list 2>/dev/null || true
-        fi
-        if [ "$(dpkg --print-architecture)" != "amd64" ]; then
-          sudo dpkg --remove-architecture amd64 2>/dev/null || true
-          printf '#!/usr/bin/env bash\nfor arg in "$@"; do if [ "$arg" = "amd64" ]; then exit 0; fi; done\nexec /usr/bin/dpkg "$@"\n' | sudo tee /usr/local/bin/dpkg >/dev/null
-          sudo chmod +x /usr/local/bin/dpkg
-        fi
-        if [ "$(dpkg --print-architecture)" != "amd64" ]; then
-          sudo dpkg --remove-architecture amd64 2>/dev/null || true
-          sudo rm -f /etc/apt/sources.list.d/*amd64*.list /etc/apt/sources.list.d/*amd64*.sources
-          sudo sed -i -E "s/\[arch=([^]]*,)?amd64(,[^]]*)?\]//g; s/\[arch=\]//g" /etc/apt/sources.list /etc/apt/sources.list.d/*.list 2>/dev/null || true
-          printf '#!/usr/bin/env bash\nfor arg in "$@"; do if [ "$arg" = "amd64" ]; then exit 0; fi; done\nexec /usr/bin/dpkg "$@"\n' | sudo tee /usr/local/bin/dpkg >/dev/null
-          sudo chmod +x /usr/local/bin/dpkg
-          printf '#!/usr/bin/env bash\nargs=()\nfor arg in "$@"; do args+=("${arg%:amd64}"); done\nexec /usr/bin/apt-get "${args[@]}"\n' | sudo tee /usr/local/bin/apt-get >/dev/null
-          sudo chmod +x /usr/local/bin/apt-get
-        fi
         ./PawPaw/.github/workflows/bootstrap-deps.sh ${{ env.PAWPAW_TARGET }}
         echo t2
         ./PawPaw/bootstrap-plugins.sh ${{ env.PAWPAW_TARGET }}
@@ -314,14 +304,6 @@ runs:
         echo t4
         ./PawPaw/.cleanup.sh ${{ env.PAWPAW_TARGET }}
         echo t5
-        if [ "$(dpkg --print-architecture)" != "amd64" ]; then
-          sudo rm -f /usr/local/bin/dpkg /usr/local/bin/apt-get
-          /usr/bin/dpkg --remove-architecture amd64 2>/dev/null || true
-        fi
-        if [ "$(dpkg --print-architecture)" != "amd64" ]; then
-          sudo rm -f /usr/local/bin/dpkg /usr/local/bin/apt-get
-          /usr/bin/dpkg --remove-architecture amd64 2>/dev/null || true
-        fi
 
     # build plugins
     - name: Build linux arm64 cross-compiled

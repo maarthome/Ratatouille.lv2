@@ -287,6 +287,11 @@ runs:
         git clone https://github.com/DISTRHO/PawPaw.git
         git -C PawPaw checkout ${{ env.PAWPAW_COMMIT_HASH }}
         echo t1
+        if [ "$(dpkg --print-architecture)" != "amd64" ]; then
+          sudo dpkg --remove-architecture amd64 2>/dev/null || true
+          sudo rm -f /etc/apt/sources.list.d/*amd64*.list /etc/apt/sources.list.d/*amd64*.sources
+          sudo sed -i -E "s/\[arch=([^]]*,)?amd64(,[^]]*)?\]//g; s/\[arch=\]//g" /etc/apt/sources.list /etc/apt/sources.list.d/*.list 2>/dev/null || true
+        fi
         ./PawPaw/.github/workflows/bootstrap-deps.sh ${{ env.PAWPAW_TARGET }}
         echo t2
         ./PawPaw/bootstrap-plugins.sh ${{ env.PAWPAW_TARGET }}

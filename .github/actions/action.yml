@@ -298,7 +298,15 @@ runs:
           sudo chmod +x /usr/local/bin/dpkg
         fi
         if [ "$(dpkg --print-architecture)" != "amd64" ]; then
-          sed -i -E 's/:amd64\b//g' ./PawPaw/.github/workflows/bootstrap-deps.sh
+          cat <<'EOF' | sudo tee /usr/local/bin/apt-get >/dev/null
+#!/usr/bin/env bash
+args=()
+for arg in "$@"; do
+  args+=("${arg%:amd64}")
+done
+exec /usr/bin/apt-get "${args[@]}"
+EOF
+          sudo chmod +x /usr/local/bin/apt-get
         fi
         ./PawPaw/.github/workflows/bootstrap-deps.sh ${{ env.PAWPAW_TARGET }}
         echo t2
@@ -309,7 +317,7 @@ runs:
         ./PawPaw/.cleanup.sh ${{ env.PAWPAW_TARGET }}
         echo t5
         if [ "$(dpkg --print-architecture)" != "amd64" ]; then
-          sudo rm -f /usr/local/bin/dpkg
+          sudo rm -f /usr/local/bin/dpkg /usr/local/bin/apt-get
           /usr/bin/dpkg --remove-architecture amd64 2>/dev/null || true
         fi
 

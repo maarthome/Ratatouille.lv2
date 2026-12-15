@@ -7,44 +7,6 @@ env:
   PAWPAW_SKIP_LV2: 0
 
 jobs:
-  # LV2 with the MOD GUI inside - what MOD Desktop loads.
-  windows-lv2-modgui:
-    strategy:
-      matrix:
-        target: [win64]
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          submodules: recursive
-      - uses: ./.github/actions
-        with:
-          target: ${{ matrix.target }}
-          postfix: -modgui
-          extraargs: SSE_CFLAGS="" FFT_FLAG="" mod
-          pawpaw: true
-
-  # Plain LV2, no MOD GUI. Upstream builds this one, so it is the fallback
-  # if the mod target turns out not to cross-compile.
-  windows-lv2:
-    strategy:
-      matrix:
-        target: [win64]
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          submodules: recursive
-      - uses: ./.github/actions
-        with:
-          target: ${{ matrix.target }}
-          extraargs: SSE_CFLAGS="" FFT_FLAG="" lv2
-          pawpaw: true
-
   # Pi 5 / pi-Stomp: aarch64 bundle with the MOD GUI *and* the native X11 UI.
   # Built on GitHub's own arm64 runner rather than cross-compiled: the ports
   # archive runs a revision behind on gcc-14, so multiarch on an amd64 runner
@@ -66,23 +28,3 @@ jobs:
           postfix: -modapp
           extraargs: modapp
           pawpaw: true
-
-  # Same bundle without the X11 UI. Needs no cairo, so it survives even if
-  # PawPaw has no stack for this target.
-  linux-arm64-modgui:
-    strategy:
-      matrix:
-        target: [linux]
-    runs-on: ubuntu-24.04-arm
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          submodules: recursive
-      - uses: ./.github/actions
-        with:
-          target: ${{ matrix.target }}
-          postfix: -modgui-arm64
-          extraargs: mod
-          pawpaw: false

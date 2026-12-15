@@ -293,10 +293,9 @@ runs:
           sudo sed -i -E "s/\[arch=([^]]*,)?amd64(,[^]]*)?\]//g; s/\[arch=\]//g" /etc/apt/sources.list /etc/apt/sources.list.d/*.list 2>/dev/null || true
         fi
         if [ "$(dpkg --print-architecture)" != "amd64" ]; then
-          mkdir -p /tmp/bin-shim
-          printf '#!/usr/bin/env bash\nif [ "$1" = "--add-architecture" ] && [ "$2" = "amd64" ]; then exit 0; fi\nexec /usr/bin/dpkg "$@"\n' > /tmp/bin-shim/dpkg
-          chmod +x /tmp/bin-shim/dpkg
-          export PATH="/tmp/bin-shim:$PATH"
+          sudo dpkg --remove-architecture amd64 2>/dev/null || true
+          printf '#!/usr/bin/env bash\nfor arg in "$@"; do if [ "$arg" = "amd64" ]; then exit 0; fi; done\nexec /usr/bin/dpkg "$@"\n' | sudo tee /usr/local/bin/dpkg >/dev/null
+          sudo chmod +x /usr/local/bin/dpkg
         fi
         ./PawPaw/.github/workflows/bootstrap-deps.sh ${{ env.PAWPAW_TARGET }}
         echo t2
@@ -306,6 +305,10 @@ runs:
         echo t4
         ./PawPaw/.cleanup.sh ${{ env.PAWPAW_TARGET }}
         echo t5
+        if [ "$(dpkg --print-architecture)" != "amd64" ]; then
+          sudo rm -f /usr/local/bin/dpkg
+          /usr/bin/dpkg --remove-architecture amd64 2>/dev/null || true
+        fi
 
     # build plugins
     - name: Build linux arm64 cross-compiled

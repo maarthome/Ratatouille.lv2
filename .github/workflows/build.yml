@@ -14,7 +14,7 @@ jobs:
         target: [win64]
     runs-on: ubuntu-24.04
     permissions:
-        contents: write
+      contents: write
     steps:
       - uses: actions/checkout@v6
         with:
@@ -34,7 +34,7 @@ jobs:
         target: [win64]
     runs-on: ubuntu-24.04
     permissions:
-        contents: write
+      contents: write
     steps:
       - uses: actions/checkout@v6
         with:
@@ -55,7 +55,7 @@ jobs:
         target: [linux]
     runs-on: ubuntu-24.04-arm
     permissions:
-        contents: write
+      contents: write
     steps:
       - uses: actions/checkout@v6
         with:
@@ -75,7 +75,7 @@ jobs:
         target: [linux]
     runs-on: ubuntu-24.04-arm
     permissions:
-        contents: write
+      contents: write
     steps:
       - uses: actions/checkout@v6
         with:

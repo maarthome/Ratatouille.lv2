@@ -297,6 +297,9 @@ runs:
           printf '#!/usr/bin/env bash\nfor arg in "$@"; do if [ "$arg" = "amd64" ]; then exit 0; fi; done\nexec /usr/bin/dpkg "$@"\n' | sudo tee /usr/local/bin/dpkg >/dev/null
           sudo chmod +x /usr/local/bin/dpkg
         fi
+        if [ "$(dpkg --print-architecture)" != "amd64" ]; then
+          sed -i -E 's/:amd64\b//g' ./PawPaw/.github/workflows/bootstrap-deps.sh
+        fi
         ./PawPaw/.github/workflows/bootstrap-deps.sh ${{ env.PAWPAW_TARGET }}
         echo t2
         ./PawPaw/bootstrap-plugins.sh ${{ env.PAWPAW_TARGET }}

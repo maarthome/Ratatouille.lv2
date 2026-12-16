@@ -90,7 +90,8 @@ inline void RtNeuralModel::compute(int count, float *input0, float *output0)
                 memcpy(bufa1, bufa, ReCounta * sizeof(float));
             }
             for (int i0 = 0; i0 < ReCounta; i0 = i0 + 1) {
-                 bufa1[i0] = model->forward (&bufa1[i0]);
+                 const float dry = bufa1[i0];
+                 bufa1[i0] = model->forward (&dry) + skipGain * dry;
             }
             if (needResample == 1) {
                 smp.down(bufa1, bufa);
@@ -99,7 +100,8 @@ inline void RtNeuralModel::compute(int count, float *input0, float *output0)
             }
         } else {
             for (int i0 = 0; i0 < count; i0 = i0 + 1) {
-                 bufa[i0] = model->forward (&bufa[i0]);
+                 const float dry = bufa[i0];
+                 bufa[i0] = model->forward (&dry) + skipGain * dry;
             }
         }
         memcpy(output0, bufa, count*sizeof(float));
@@ -151,6 +153,28 @@ void RtNeuralModel::get_samplerate(std::string config_file, int *mSampleRate) {
     }
 }
 
+void RtNeuralModel::get_skip(std::string config_file, float *skip) {
+    (*skip) = 0.0f;
+    std::ifstream infile(config_file);
+    if (!infile.is_open()) return;
+    infile.imbue(std::locale::classic());
+    std::ostringstream whole;
+    whole << infile.rdbuf();           // <sstream> is already in use here
+    infile.close();
+    const std::string text = whole.str();
+    // Compact and pretty-printed files both reach here, so scan the text
+    // rather than line by line as get_samplerate does.
+    std::string::size_type at = text.find("\"skip\"");
+    if (at == std::string::npos) return;
+    at = text.find(':', at);
+    if (at == std::string::npos) return;
+    try {
+        (*skip) = std::stof(text.substr(at + 1));
+    } catch (const std::exception&) {
+        (*skip) = 0.0f;
+    }
+}
+
 // non rt callback
 bool RtNeuralModel::loadModel() {
     if (!modelFile.empty() && isInited) {
@@ -168,10 +192,12 @@ bool RtNeuralModel::loadModel() {
         modelSampleRate = 0;
         needResample = 0;
         phaseOffset = 0;
+        skipGain = 0.0f;
         //clearState();
         int32_t warmUpSize = 4096;
         try {
             get_samplerate(std::string(modelFile), &modelSampleRate);
+            get_skip(std::string(modelFile), &skipGain);
             std::ifstream jsonStream(std::string(modelFile), std::ifstream::binary);
             model = std::move(RTNeural::json_parser::parseJson<float>(jsonStream));
         } catch (const std::exception&) {

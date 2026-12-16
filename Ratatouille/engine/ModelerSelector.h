@@ -76,6 +76,7 @@ private:
     int                             fSampleRate;
     int                             modelSampleRate;
     int                             needResample;
+    float                           skipGain;
 
     float                           loudness;
     float                           ramp;
@@ -129,6 +130,7 @@ private:
     int                             fSampleRate;
     int                             modelSampleRate;
     int                             needResample;
+    float                           skipGain;
 
     float                           ramp;
     float                           ramp_down;
@@ -141,6 +143,11 @@ private:
     std::condition_variable         SyncIntern;
 
     void get_samplerate(std::string config_file, int *mSampleRate);
+    // RTNeural's format is a flat layer list with nowhere to put a residual
+    // connection, so a model trained as network(x) + x loses its dry path.
+    // The converter records it as a top-level "skip"; the parser ignores
+    // unknown keys, so we read it ourselves and add it back per sample.
+    void get_skip(std::string config_file, float *skip);
 
 public:
     std::string                     modelFile;

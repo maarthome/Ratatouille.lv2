@@ -69,20 +69,3 @@ jobs:
 
   # Same bundle without the X11 UI. Needs no cairo, so it survives even if
   # PawPaw has no stack for this target.
-  linux-arm64-modgui:
-    strategy:
-      matrix:
-        target: [linux]
-    runs-on: ubuntu-24.04-arm
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          submodules: recursive
-      - uses: ./.github/actions
-        with:
-          target: ${{ matrix.target }}
-          postfix: -modgui-arm64
-          extraargs: mod
-          pawpaw: false
